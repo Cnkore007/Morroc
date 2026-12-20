@@ -1,0 +1,5 @@
+# 本地调试服务端配置示例（可复制到 client.local.toml 后用 --config 传入）
+
+[server]
+url = "http://127.0.0.1:5380"
+big_area = 168

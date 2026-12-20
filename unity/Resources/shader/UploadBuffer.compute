@@ -1,0 +1,31 @@
+#pragma kernel Upload
+
+struct UploadInfo
+{
+    uint SrcOffsetInFloat4;
+    uint DstOffsetInFloat4;
+    uint SizeInFloat4;
+    uint Padding;
+};
+
+StructuredBuffer<UploadInfo> UploadInfoBuffer;
+StructuredBuffer<float4> SrcBuffer;
+RWByteAddressBuffer DstBuffer;
+StructuredBuffer<uint> UploadInfo_Offset_Count;
+
+[numthreads(64, 1, 1)]
+void Upload(uint3 id : SV_DispatchThreadID)
+{
+    uint offset = UploadInfo_Offset_Count[0];
+    uint count = UploadInfo_Offset_Count[1];
+    if (id.x >= count)
+        return;
+
+    UploadInfo info = UploadInfoBuffer[offset + id.x];
+    for (uint i = 0; i < info.SizeInFloat4; i++)
+    {
+        uint dstByteOffset = (info.DstOffsetInFloat4 + i) * 16;
+        uint4 bits = asuint(SrcBuffer[info.SrcOffsetInFloat4 + i]);
+        DstBuffer.Store4(dstByteOffset, bits);
+    }
+}

@@ -1,0 +1,32 @@
+# 复制为 client.toml 后按本机路径修改（client.toml 已被 .gitignore 忽略）
+
+[server]
+url = "http://127.0.0.1:5380"
+big_area = 168
+
+[paths]
+# 官方 Windows 客户端根目录（只读，含 ro3_Data/StreamingAssets/{VFS,Recovery,LocalProto}）
+official_client_dir = "/path/to/Ragnarok3"
+# 官方导出数据目录（含 config/、nav/、msgtable.tsv、loc_en.tsv）
+official_data_dir = "/path/to/Ragnarok3-data"
+# Unity Editor 可执行文件（建议与官方包一致：2022.3.62f3）
+unity_path = "/path/to/Unity.app/Contents/MacOS/Unity"
+# 重建/导入后的 Unity 宿主工程目录（仓库外）
+unity_project_dir = "/path/to/morroc-work/work/m1-combined-project"
+# 产出的 macOS .app 路径
+app_path = "/path/to/morroc-work/work/Morroc.app"
+# 原生依赖编译目录（含已拉取的 xLua、lua-protobuf 等和产出的 .dylib / ro3launch）
+native_build_dir = "/path/to/morroc-work/work/native"
+# .NET 8 SDK 根目录
+dotnet_root = "/path/to/dotnet"
+# 日志与截图输出目录
+log_dir = "/path/to/morroc-work/logs"
+# 启动前补丁的原始 DLL 备份目录（可选，留空则在 app 同级创建 dll-patch-backup）
+dll_backup_dir = "/path/to/morroc-work/work/dll-patch-backup"
+
+[app]
+product_name = "Morroc"
+bundle_id = "com.morroc.client"
+window_width = 1280
+window_height = 720
+smoke_wait_seconds = 55

@@ -1,0 +1,60 @@
+# Local configuration (contains machine paths / endpoints)
+client.toml
+launcher.toml
+*.local.toml
+
+# Build outputs & app bundles
+build/
+dist/
+target/
+*.app/
+*.dmg
+*.exe
+ro3launch
+ro3-launcher
+
+# Official / extracted proprietary game assets (NEVER commit)
+vendor/
+Ragnarok3/
+Ragnarok3-data/
+*.bundle
+*.assets
+*.assets.resS
+*.dll
+*.dylib
+*.so
+*.pem
+*.bnk
+*.wem
+
+# Unity generated / imported project dirs
+unity/project/
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+Logs/
+UserSettings/
+*.csproj
+!tools/patchers/*/*.csproj
+*.sln
+*.pidb
+*.unityproj
+
+# .NET build artifacts
+bin/
+obj/
+
+# Runtime logs & screenshots
+logs/
+*.log
+*.png
+*.flag
+*.bak
+
+# OS / editor junk
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

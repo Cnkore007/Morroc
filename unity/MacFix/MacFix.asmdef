@@ -1,0 +1,6 @@
+{
+  "name": "MacFix",
+  "rootNamespace": "Ro3.MacRuntime",
+  "references": [],
+  "autoReferenced": true
+}

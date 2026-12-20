@@ -1,0 +1,34 @@
+// Reconstructed for macOS Metal from official TerrainColliderBake.asset cs_5_0 DXBC
+// and HappyEngine.TerrainColliderBake.GPUBakeStrategy.
+#pragma kernel CSMain
+
+Texture2D<float4> HeightMap;
+RWStructuredBuffer<float3> Vertices;
+
+int PixelRectX;
+int PixelRectY;
+int PixelRectWidth;
+int PixelRectHeight;
+float3 PositionOffset;
+float3 Scale;
+int HeightMapWidth;
+int HeightMapHeight;
+int VertexSpacing;
+int GridWidth;
+int GridHeight;
+
+[numthreads(8, 8, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)GridWidth || id.y >= (uint)GridHeight)
+        return;
+
+    int2 localPx = int2(id.xy) * VertexSpacing;
+    int2 clampedPx = min(localPx, int2(PixelRectWidth, PixelRectHeight));
+    int2 samplePx = int2(PixelRectX, PixelRectY) + clampedPx;
+    samplePx = clamp(samplePx, int2(0, 0), int2(max(HeightMapWidth - 1, 0), max(HeightMapHeight - 1, 0)));
+
+    float h = HeightMap.Load(int3(samplePx, 0)).r;
+    uint idx = id.y * (uint)GridWidth + id.x;
+    Vertices[idx] = float3((float)localPx.x * Scale.x, h * Scale.y, (float)localPx.y * Scale.z);
+}

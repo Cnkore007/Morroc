@@ -1,0 +1,26 @@
+{
+  "description": "External native C/C++ dependencies required to rebuild libxlua.dylib (kept outside git)",
+  "dependencies": {
+    "xLua": {
+      "url": "https://github.com/Tencent/xLua.git",
+      "commit": "59bf42685dbe36fe0e1678a6ba8597f859ef7ca3"
+    },
+    "lua-cmsgpack": {
+      "url": "https://github.com/antirez/lua-cmsgpack.git",
+      "commit": "57b1f90cf6cec46450e87289ed5a676165d31071"
+    },
+    "lua-protobuf": {
+      "url": "https://github.com/starwing/lua-protobuf.git",
+      "commit": "5f8bdfe977124888ff7d6476cc78b2182c07ac25"
+    },
+    "lua-rapidjson": {
+      "url": "https://github.com/xpol/lua-rapidjson.git",
+      "commit": "ac827bd5531589e374ab499b58d0ff17e6532e64"
+    },
+    "lpeg": {
+      "url": "https://www.inf.puc-rio.br/~roberto/lpeg/",
+      "version": "1.1.0",
+      "note": "Local copy has no .git metadata; pin tarball hash when re-fetching"
+    }
+  }
+}

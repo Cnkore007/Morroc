@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "description": "Windows Golden Reference screenshot specification (48 viewpoints) for macOS Metal pixel parity regression in P3.",
+  "resolutions": [
+    { "name": "1280x720", "width": 1280, "height": 720, "dpi_scale": 1.0 },
+    { "name": "1920x1080", "width": 1920, "height": 1080, "dpi_scale": 1.0 },
+    { "name": "2560x1440-hidpi", "width": 2560, "height": 1440, "dpi_scale": 2.0 }
+  ],
+  "default_thresholds": {
+    "ui_static_min_ssim": 0.98,
+    "ui_static_max_delta_e": 3.0,
+    "scene_3d_min_ssim": 0.93,
+    "scene_3d_max_delta_e": 6.0
+  },
+  "shots": [
+    { "id": "login_01_main", "category": "ui_static", "scene": "GameMain", "label": "Login screen initial frame (glow/smoke/logo/buttons)" },
+    { "id": "login_02_account_input", "category": "ui_static", "scene": "GameMain", "label": "Login screen with account & masked password text" },
+    { "id": "login_03_server_list", "category": "ui_static", "scene": "GameMain", "label": "Server select modal (Prontera cluster status)" },
+    { "id": "login_04_notice", "category": "ui_static", "scene": "GameMain", "label": "News/notice popup dialog" },
+    { "id": "login_05_settings", "category": "ui_static", "scene": "GameMain", "label": "Login settings & language selector modal" },
+
+    { "id": "creator_01_overview", "category": "scene_3d", "scene": "sc_creator_002", "label": "Character creator landing shot" },
+    { "id": "creator_02_novice_male", "category": "scene_3d", "scene": "sc_creator_002", "label": "Creator male model lighting & outline" },
+    { "id": "creator_03_novice_female", "category": "scene_3d", "scene": "sc_creator_002", "label": "Creator female model lighting & hair translucency" },
+    { "id": "creator_04_name_zh_cn", "category": "ui_static", "scene": "sc_creator_002", "label": "Creator name TMP_InputField with CJK text" },
+    { "id": "creator_05_select_role", "category": "scene_3d", "scene": "sc_creator_002", "label": "Role selection pedestal with existing character" },
+    { "id": "creator_06_closeup_face", "category": "scene_3d", "scene": "sc_creator_002", "label": "Creator close-up face/skin/eye shader parity" },
+
+    { "id": "town_10111_01_spawn", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Map 10111 spawn viewpoint with full HUD" },
+    { "id": "town_10111_02_terrain", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "GPUDrivenTerrainAtlas splat blend close view" },
+    { "id": "town_10111_03_grass", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "ModelGrass / ModelGrassMesh foliage density & wind" },
+    { "id": "town_10111_04_water", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "RoThreeWater & PlanarReflection surface" },
+    { "id": "town_10111_05_sky_cloudsea", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "CloudSea & skybox horizon gradient" },
+    { "id": "town_10111_06_npc_dialog", "category": "ui_static", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "NPC dialogue panel & portrait" },
+    { "id": "town_10111_07_nameplates", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "HUDUber SDF world-space nameplates & HP bars" },
+    { "id": "town_10111_08_shadow", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Character directional shadow & ModelShadowShaderSrp" },
+    { "id": "town_10111_09_hud_min", "category": "ui_static", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Expanded top-right minimap & quest tracker" },
+
+    { "id": "field_01_monsters", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Wild monster group AOI & idle animations" },
+    { "id": "field_02_combat_hit", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Basic attack VFX, floating damage numbers, rim flash" },
+    { "id": "field_03_skill_fx", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Area skill particle FX (UberFx/Particle)" },
+    { "id": "field_04_loot_drop", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "Dropped item glow beam & pickup prompt" },
+    { "id": "field_05_postfx_bloom", "category": "scene_3d", "scene": "sc_prt_fild08_001", "map_id": 10111, "label": "PostFX Bloom/LUT/FXAA outdoor high-contrast framing" },
+
+    { "id": "dungeon_01_entry", "category": "scene_3d", "scene": "dungeon_entry", "label": "Dungeon menu / TenGameplay Boss list panel" },
+    { "id": "dungeon_02_interior", "category": "scene_3d", "scene": "dungeon_private", "label": "Private dungeon interior lighting & fog" },
+    { "id": "dungeon_03_boss", "category": "scene_3d", "scene": "dungeon_private", "label": "Boss telegraph decal & AuraUV2Outline shader" },
+
+    { "id": "ui_bag_01_items", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Inventory bag grid with item icons & rarity borders" },
+    { "id": "ui_bag_02_tooltip", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Item detail tooltip & attribute comparison" },
+    { "id": "ui_equip_01_panel", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Character equipment paperdoll (ModelDisplayCamera)" },
+    { "id": "ui_equip_02_refine", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Equipment refine +0..+18 panel" },
+    { "id": "ui_equip_03_enchant", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Equipment enchant panel" },
+    { "id": "ui_equip_04_craft", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Equipment crafting recipe list" },
+    { "id": "ui_card_01_insert", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Card slot insert & level/star upgrade UI" },
+
+    { "id": "ui_skill_01_tree", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Skill tree icons, links, and level badges" },
+    { "id": "ui_talent_01_tree", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Talent tree I/II nodes & plan switcher" },
+    { "id": "ui_stats_01_attr", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Character attribute allocation panel" },
+    { "id": "ui_quest_01_log", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Quest log & tracking detail pane" },
+    { "id": "ui_shop_01_npc", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "NPC shop currency & item purchase panel" },
+
+    { "id": "ui_social_01_chat_map", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Chat panel map channel with CJK & emoji" },
+    { "id": "ui_social_02_chat_private", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Private chat thread & input bar" },
+    { "id": "ui_social_03_party", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Party management panel" },
+    { "id": "ui_social_04_friends", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Friends list panel" },
+    { "id": "ui_social_05_mail", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "System mail list & attachment claim UI" },
+    { "id": "ui_social_06_guild", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "Guild info / recommend panel" },
+
+    { "id": "ui_activity_01_checkin", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "7-day check-in & daily activity panel" },
+    { "id": "ui_map_01_worldmap", "category": "ui_static", "scene": "sc_prt_fild08_001", "label": "World map overlay with pins & labels" }
+  ]
+}

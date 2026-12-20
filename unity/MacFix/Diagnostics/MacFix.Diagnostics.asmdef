@@ -1,0 +1,8 @@
+{
+  "name": "MacFix.Diagnostics",
+  "rootNamespace": "Ro3.MacRuntime.Diagnostics",
+  "references": [
+    "MacFix"
+  ],
+  "autoReferenced": true
+}
